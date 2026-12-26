@@ -1,0 +1,73 @@
+VISAGES RÉELS / IA — INSTALLATION GOOGLE SHEETS
+================================================
+
+OBJECTIF
+Chaque passation terminée est envoyée à un Google Sheet central. Le fichier HTML
+continue aussi à conserver/télécharger une copie locale. La démonstration n'envoie rien.
+
+ÉTAPE 1 — CRÉER LE GOOGLE SHEET
+1. Connectez-vous au compte Google qui doit recevoir les résultats.
+2. Créez un Google Sheet vide, par exemple « Visages Réels - Résultats ».
+3. Dans ce fichier : Extensions > Apps Script.
+4. Effacez le code de démonstration et collez tout le contenu du fichier Code.gs fourni.
+5. Cliquez sur Enregistrer.
+
+ÉTAPE 2 — RÉCUPÉRER LE SECRET DE RÉCEPTION
+1. Dans Apps Script, choisissez la fonction getSecret_ dans la liste des fonctions.
+2. Cliquez sur Exécuter et autorisez le script avec le compte propriétaire du Sheet.
+3. Ouvrez le journal d'exécution (Execution log). Copiez la valeur affichée après
+   « FORM_SECRET (à copier dans experience.html) : ».
+   Si le journal n'affiche pas cette ligne, ouvrez Paramètres du projet > Propriétés du script
+   et copiez la valeur de FORM_SECRET.
+
+ÉTAPE 3 — DÉPLOYER LE RÉCEPTEUR WEB
+1. Dans Apps Script, cliquez sur Déployer > Nouveau déploiement.
+2. Type : Application Web.
+3. Exécuter en tant que : Moi (propriétaire du Google Sheet).
+4. Qui a accès : Toute personne disposant du lien (ou l'option équivalente proposée par Google).
+5. Déployez, autorisez si demandé, puis copiez l'URL de l'application Web qui se termine par /exec.
+   Ne copiez pas l'URL /dev.
+
+ÉTAPE 4 — CONFIGURER LE HTML
+1. Ouvrez experience.html avec Visual Studio Code ou un éditeur de texte.
+2. Recherchez COLLEZ_ICI_VOTRE_URL_APPS_SCRIPT_EXEC et remplacez le texte entre guillemets
+   par l'URL /exec copiée.
+3. Recherchez COLLEZ_ICI_LE_SECRET_FORM_SECRET et remplacez le texte entre guillemets
+   par la valeur FORM_SECRET copiée.
+4. Enregistrez le fichier. Gardez Code.gs et ce guide dans votre dossier de projet.
+
+ÉTAPE 5 — TESTER AVANT LA COLLECTE
+1. Ouvrez le Google Sheet : les onglets Participants et Detail seront créés au premier envoi.
+2. Ouvrez experience.html dans Chrome et faites une passation de test (pas le bouton Démonstration).
+3. À la fin, le message doit indiquer que les réponses ont été envoyées à Google Sheets.
+4. Vérifiez que le code du test apparaît dans Participants et que ses lignes d'essais apparaissent
+   dans Detail. Supprimez ensuite le participant test depuis l'interface expérimentateur.
+   Attention : la suppression dans le HTML local ne supprime pas automatiquement la ligne du Sheet.
+   Pour supprimer le test du Sheet, supprimez ses lignes dans les deux onglets manuellement.
+
+UTILISATION SUR PLUSIEURS ORDINATEURS
+- Chaque ordinateur doit utiliser la version configurée du même fichier HTML.
+- À la fin de chaque passation, les réponses sont envoyées au même Google Sheet.
+- Le bouton « Envoyer les résultats vers Google Sheets » renvoie les participants déjà enregistrés
+  sur CET ordinateur. Il est utile pour réessayer après une coupure réseau.
+- Attribuez des codes uniques entre ordinateurs (par exemple ordinateur A : P001–P099,
+  ordinateur B : P100–P199). Le code participant est la clé de mise à jour : deux personnes
+  ne doivent jamais partager le même code.
+- Les onglets Participants et Detail sont la collecte centralisée. Vous pouvez télécharger les
+  onglets en CSV depuis Google Sheets pour les analyses.
+
+LIMITES ET CONFIDENTIALITÉ
+- Le mode d'envoi depuis un fichier local utilise une requête navigateur « no-cors » : le navigateur
+  ne permet pas au HTML de lire la réponse du serveur. Le message confirme que la requête a été
+  envoyée, pas que l'écriture a été vérifiée. Vérifiez toujours le premier envoi dans le Sheet.
+- Le secret placé dans le HTML sert de protection simple contre les envois accidentels, mais toute
+  personne ayant accès au code source du HTML peut le voir. Ne traitez donc pas ce secret comme
+  un mot de passe confidentiel. Le déploiement permet l'envoi, pas la lecture du Google Sheet.
+- Restreignez le partage du Google Sheet au seul groupe de recherche autorisé. Ne partagez jamais
+  le Sheet publiquement. Les données incluent notamment l'âge et le genre : respectez les règles
+  de consentement, de conservation et de suppression applicables à votre étude.
+- Le bouton de suppression dans l'application locale ne supprime que la copie locale. Si un
+  participant demande l'effacement après l'envoi cloud, supprimez aussi ses lignes dans les deux
+  onglets Google Sheets. Le script actuel ne propose pas de suppression distante.
+- Une modification de Code.gs nécessite de redéployer une nouvelle version de l'application Web
+  (Déployer > Gérer les déploiements > Modifier > Nouvelle version).

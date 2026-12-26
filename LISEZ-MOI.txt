@@ -1,0 +1,31 @@
+PASSATION « VISAGES RÉELS / IA » : MODE D'EMPLOI
+
+1. Ouvrez « experience.html » avec Google Chrome (clic droit, Ouvrir avec, Google Chrome). Safari et Firefox
+   ne savent pas écrire dans un dossier : les résultats y sont téléchargés dans Téléchargements.
+2. La première fois, cliquez sur « Choisir le dossier », choisissez ce dossier « experience », puis acceptez.
+   La page doit afficher « Enregistrement automatique actif ». À chaque réouverture, cliquez sur « Réactiver ».
+3. Remplissez « Contact affiché aux participants », une fois par ordinateur.
+4. Vérifiez le code proposé (P01, P02...), puis cliquez sur le bouton noir « Commencer la passation ». Jamais de nom,
+   et des codes différents sur chaque ordinateur.
+5. À la fin de chaque passation, les résultats s'écrivent dans « resultats » :
+   - resultats_jamovi.csv et resultats_detail.csv : tous les participants, mis à jour à chaque fois
+   - participants/P01.json, P02.json... : la sauvegarde de chaque participant. Ne la modifiez pas.
+   N'ouvrez pas les deux fichiers .csv pendant une passation, et travaillez sur une copie pour l'analyse.
+6. Pour retirer un participant (un essai, par exemple), écrivez son code sur la première page, puis
+   « Supprimer un participant ». Effacer son fichier à la main ne suffit pas.
+7. Plusieurs ordinateurs : copiez les fichiers .json des autres dans resultats/participants, puis rouvrez la page.
+   Les tableaux regroupent alors tout le monde.
+8. Le bouton « Démonstration », tout en bas, montre l'étude en 3 visages, absents de la vraie étude. Il n'enregistre rien. Les 38 visages sont intégrés dans experience.html ;
+   le dossier « images » n'est qu'une copie (R_ = réel, IA_ = artificiel, F = femme, H = homme).
+
+FICHIER « resultats_jamovi.csv » : une ligne par participant
+   INT_R_joie = intensité moyenne (1-9), visages réels, joie. INT_IA_joie = pareil pour les visages IA.
+   REA_... = réalisme perçu moyen (1-7). REC_... = proportion d'émotions bien reconnues (0 à 1).
+   soupcon_IA = a pensé à l'IA pendant la première partie (oui/non). remarque = réponse libre.
+   z_fisher = lien réalisme-intensité propre au participant (question exploratoire).
+FICHIER « resultats_detail.csv » : une ligne par participant et par image (données brutes pour l'annexe).
+
+9. GOOGLE SHEETS (collecte centralisée) : consultez INSTALLATION_GOOGLE_SHEETS.txt.
+   Le fichier Code.gs est le récepteur à installer dans Apps Script. Après configuration,
+   chaque passation terminée envoie ses données au même Google Sheet. Le stockage local reste
+   disponible comme sauvegarde. Attribuez des codes uniques entre ordinateurs.

@@ -1,0 +1,19 @@
+﻿fichier;code_Kramer;image_Kramer;sexe;emotion;critere_apparence;visage_reel_apparie
+IA_joie_F1.jpg;F5;F5_JO.jpg;F;joie;cheveux châtain clair;R_joie_F1.jpg
+IA_tristesse_F1.jpg;F5;F5_SA.jpg;F;tristesse;cheveux châtain clair;R_tristesse_F1.jpg
+IA_colere_F1.jpg;F5;F5_AN.jpg;F;colere;cheveux châtain clair;R_colere_F1.jpg
+IA_joie_F2.jpg;F1;F1_JO.jpg;F;joie;cheveux bruns;R_joie_F2.jpg
+IA_tristesse_F2.jpg;F1;F1_SA.jpg;F;tristesse;cheveux bruns;R_tristesse_F2.jpg
+IA_colere_F2.jpg;F1;F1_AN.jpg;F;colere;cheveux bruns;R_colere_F2.jpg
+IA_joie_F3.jpg;F4;F4_JO.jpg;F;joie;cheveux roux;R_joie_F3.jpg
+IA_tristesse_F3.jpg;F4;F4_SA.jpg;F;tristesse;cheveux roux;R_tristesse_F3.jpg
+IA_colere_F3.jpg;F4;F4_AN.jpg;F;colere;cheveux roux;R_colere_F3.jpg
+IA_joie_H1.jpg;M2;M2_JO.jpg;H;joie;cheveux noirs;R_joie_H1.jpg
+IA_tristesse_H1.jpg;M2;M2_SA.jpg;H;tristesse;cheveux noirs;R_tristesse_H1.jpg
+IA_colere_H1.jpg;M2;M2_AN.jpg;H;colere;cheveux noirs;R_colere_H1.jpg
+IA_joie_H2.jpg;M7;M7_JO.jpg;H;joie;cheveux courts blond-roux;R_joie_H2.jpg
+IA_tristesse_H2.jpg;M7;M7_SA.jpg;H;tristesse;cheveux courts blond-roux;R_tristesse_H2.jpg
+IA_colere_H2.jpg;M7;M7_AN.jpg;H;colere;cheveux courts blond-roux;R_colere_H2.jpg
+IA_joie_H3.jpg;M6;M6_JO.jpg;H;joie;cheveux bruns courts;R_joie_H3.jpg
+IA_tristesse_H3.jpg;M6;M6_SA.jpg;H;tristesse;cheveux bruns courts;R_tristesse_H3.jpg
+IA_colere_H3.jpg;M6;M6_AN.jpg;H;colere;cheveux bruns courts;R_colere_H3.jpg
